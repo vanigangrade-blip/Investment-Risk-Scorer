@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Investment Risk Scorer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+<nav>
+  <div class="logo">&#127968; <span>RiskScore</span> · Real Estate</div>
+  <ul>
+    <li><a href="/">Analyse</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <div class="page-header">
+    <h1>How It Works</h1>
+    <p>Group 3 — Real Estate Investment Risk Scoring using Machine Learning</p>
+  </div>
+
+  <!-- Model info -->
+  <div class="card">
+    <div class="section-label">The ML Model</div>
+    <p style="font-size:0.93rem; line-height:1.7; color:#333; margin-bottom:20px;">
+      This platform uses a <strong>Random Forest Classifier</strong> trained on 1,500 synthetic
+      but realistic Indian real estate data samples. The model analyses 10 key property and
+      financial features to classify each investment as <strong style="color:#27ae60">Low</strong>,
+      <strong style="color:#f39c12">Medium</strong>, or <strong style="color:#e74c3c">High</strong> risk.
+    </p>
+    <div class="metric-grid">
+      <div class="metric-box">
+        <div class="mv">1,500</div>
+        <div class="ml">Training Samples</div>
+      </div>
+      <div class="metric-box">
+        <div class="mv">10</div>
+        <div class="ml">Input Features</div>
+      </div>
+      <div class="metric-box">
+        <div class="mv">200</div>
+        <div class="ml">Decision Trees</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="card">
+    <div class="section-label">Input Features Used</div>
+    <div class="feature-list" style="margin-top: 8px;">
+      <div class="feature-row">
+        <span class="fi">&#x20B9;</span>
+        <span class="fn">Property Price (Lakhs)</span>
+        <span class="fd">Total purchase price of the property</span>
+      </div>
+      <div class="feature-row">
+        <span class="fi">&#128205;</span>
+        <span class="fn">Location Tier</span>
+        <span class="fd">Metro, Urban, or Semi-Urban city classification</span>
+      </div>
+      <div class="feature-row">
+        <span class="fi">&#128197;</span>
+        <span class="fn">Property Age (Years)</span>
+        <span class="fd">Age of the building — older = higher risk</span>
+      </div>
+      <div class="feature-row">
+        <span class="fi">&#128218;</span>
+        <span class="fn">Area (sq ft)</span>
+        <span class="fd">Total built-up area of the property</span>
+      </div>
+      <div class="feature-row">
+        <span class="fi">&#128200;</span>
+        <span class="fn">Price per Sq Ft</span>
+        <span class="fd">Derived: detects overvaluation vs market rate</span>
+      </div>
+      <div class="feature-row">
+        <span class="fi">&#127963;</span>
+        <span class="fn">Amenity Score</span>
+        <span class="fd">Proximity to schools, hospitals, transport (1–10)</span>
+      </div>
+      <div class="feature-row">
+        <span class="fi">&#128202;</span>
+        <span class="fn">Market Trend</span>
+        <span class="fd">Rising, Stable, or Falling property values</span>
+      </div>
+      <div class="feature-row">
+        <span class="fi">&#128176;</span>
+        <span class="fn">Rental Yield (%)</span>
+        <span class="fd">Annual rental income as % of property price</span>
+      </div>
+      <div class="feature-row">
+        <span class="fi">&#127968;</span>
+        <span class="fn">Loan-to-Value Ratio (%)</span>
+        <span class="fd">Loan amount vs property value — financial exposure</span>
+      </div>
+      <div class="feature-row">
+        <span class="fi">&#11088;</span>
+        <span class="fn">Builder Reputation</span>
+        <span class="fd">Quality and track record of the developer (1–10)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Risk levels -->
+  <div class="card">
+    <div class="section-label">Risk Categories</div>
+    <div style="display:flex; flex-direction:column; gap: 14px; margin-top:8px;">
+      <div style="padding:14px 18px; border-radius:10px; background:#eafaf1; border-left: 4px solid #27ae60;">
+        <strong style="color:#27ae60">&#9679; Low Risk (Score 0–33)</strong>
+        <p style="font-size:0.88rem; color:#333; margin-top:4px;">
+          Strong fundamentals — good location, healthy rental yield, reputable builder, stable or rising market.
+        </p>
+      </div>
+      <div style="padding:14px 18px; border-radius:10px; background:#fef9e7; border-left: 4px solid #f39c12;">
+        <strong style="color:#e67e22">&#9679; Medium Risk (Score 34–66)</strong>
+        <p style="font-size:0.88rem; color:#333; margin-top:4px;">
+          Some concerns present — review highlighted risk factors and consider negotiating price.
+        </p>
+      </div>
+      <div style="padding:14px 18px; border-radius:10px; background:#fdf0f0; border-left: 4px solid #e74c3c;">
+        <strong style="color:#e74c3c">&#9679; High Risk (Score 67–100)</strong>
+        <p style="font-size:0.88rem; color:#333; margin-top:4px;">
+          Multiple red flags — strongly recommended to seek professional financial advice before investing.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top: 8px;">
+    <a href="/" class="btn-secondary">&#8592; Back to Analyser</a>
+  </div>
+
+</div>
+
+<footer>
+  Investment Risk Scorer &nbsp;·&nbsp; ML Project &nbsp;·&nbsp;
+  For educational purposes only. Not financial advice.
+</footer>
+
+</body>
+</html>

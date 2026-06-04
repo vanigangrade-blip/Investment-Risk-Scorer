@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Investment Risk Scorer — Real Estate</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+<nav>
+  <div class="logo">&#127968; <span>RiskScore</span> · Real Estate</div>
+  <ul>
+    <li><a href="/">Analyse</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <div class="page-header">
+    <h1>Real Estate Investment Risk Analyser</h1>
+    <p>Enter property details below to receive an AI-powered risk score and explanation.</p>
+  </div>
+
+  <form action="/predict" method="POST">
+
+    <!-- Property Details -->
+    <div class="card">
+      <div class="section-label">Property Details</div>
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="property_price_lakhs">Property Price (₹ Lakhs)</label>
+          <span class="hint">e.g. 85 for ₹85 Lakhs</span>
+          <input type="number" id="property_price_lakhs" name="property_price_lakhs"
+                 min="5" max="1000" step="0.5" placeholder="e.g. 85" required />
+        </div>
+
+        <div class="form-group">
+          <label for="area_sqft">Area (Square Feet)</label>
+          <span class="hint">Total built-up area</span>
+          <input type="number" id="area_sqft" name="area_sqft"
+                 min="200" max="10000" step="10" placeholder="e.g. 1200" required />
+        </div>
+
+        <div class="form-group">
+          <label for="property_age_years">Property Age (Years)</label>
+          <span class="hint">0 for new / under construction</span>
+          <input type="number" id="property_age_years" name="property_age_years"
+                 min="0" max="60" step="1" placeholder="e.g. 5" required />
+        </div>
+
+        <div class="form-group">
+          <label for="builder_reputation">Builder Reputation Score</label>
+          <span class="hint">Rate the builder 1 (poor) to 10 (excellent)</span>
+          <input type="number" id="builder_reputation" name="builder_reputation"
+                 min="1" max="10" step="0.5" placeholder="e.g. 7" required />
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Location & Amenities -->
+    <div class="card">
+      <div class="section-label">Location &amp; Amenities</div>
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="location_tier">City Tier</label>
+          <span class="hint">Metro / Urban / Semi-urban</span>
+          <select id="location_tier" name="location_tier" required>
+            <option value="" disabled selected>Select city tier…</option>
+            <option value="1">Tier 1 — Metro (Mumbai, Delhi, Bangalore…)</option>
+            <option value="2">Tier 2 — Urban (Pune, Jaipur, Lucknow…)</option>
+            <option value="3">Tier 3 — Semi-Urban (Smaller cities)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="amenity_score">Amenity Score</label>
+          <span class="hint">Schools, hospitals, transport: 1–10</span>
+          <input type="number" id="amenity_score" name="amenity_score"
+                 min="1" max="10" step="0.5" placeholder="e.g. 7" required />
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Market & Financial -->
+    <div class="card">
+      <div class="section-label">Market &amp; Financial Details</div>
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="market_trend">Current Market Trend</label>
+          <span class="hint">In this locality / city</span>
+          <select id="market_trend" name="market_trend" required>
+            <option value="" disabled selected>Select trend…</option>
+            <option value="2">Rising ↑ — Property values increasing</option>
+            <option value="1">Stable → — Prices holding steady</option>
+            <option value="0">Falling ↓ — Property values declining</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="rental_yield_pct">Expected Rental Yield (%)</label>
+          <span class="hint">Annual rent ÷ property price × 100</span>
+          <input type="number" id="rental_yield_pct" name="rental_yield_pct"
+                 min="0.5" max="15" step="0.1" placeholder="e.g. 3.5" required />
+        </div>
+
+        <div class="form-group">
+          <label for="ltv_ratio_pct">Loan-to-Value Ratio (%)</label>
+          <span class="hint">Loan amount ÷ property value × 100</span>
+          <input type="number" id="ltv_ratio_pct" name="ltv_ratio_pct"
+                 min="0" max="95" step="1" placeholder="e.g. 70" required />
+        </div>
+
+      </div>
+    </div>
+
+    <button type="submit" class="btn-primary">&#128200; Analyse Investment Risk</button>
+
+  </form>
+
+</div>
+
+<footer>
+  Investment Risk Scorer &nbsp;·&nbsp; ML Project &nbsp;·&nbsp;
+  For educational purposes only. Not financial advice.
+</footer>
+
+</body>
+</html>
